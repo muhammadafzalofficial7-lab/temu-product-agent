@@ -1,0 +1,28 @@
+
+name: Test Walmart Product
+
+on:
+  workflow_dispatch:
+    inputs:
+      product_url:
+        description: Walmart Product URL
+        required: true
+        type: string
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install requests beautifulsoup4
+
+      - name: Test product URL
+        run: echo "${{ inputs.product_url }}" | python walmart_scraper.py
